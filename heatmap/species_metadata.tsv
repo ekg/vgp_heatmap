@@ -4,13 +4,13 @@ idx	species	common_name	vgp_name	clade	clade_color
 2	Passerculus_sandwichensis	Savannah sparrow	bPasSan	Aves	#4DBBD5
 3	Ammodramus_caudacutus	saltmarsh sparrow	bAmmCau	Aves	#4DBBD5
 4	Ammospiza_nelsoni	Nelson's sparrow	bAmmNel	Aves	#4DBBD5
-5	Ammospiza_maritima		bAmmMai	Aves	#4DBBD5
-6	Zonotrichia_albicollis		bZonAlb	Aves	#4DBBD5
+5	Ammospiza_maritima	seaside sparrow	bAmmMai	Aves	#4DBBD5
+6	Zonotrichia_albicollis	white-throated sparrow	bZonAlb	Aves	#4DBBD5
 7	Geothlypis_trichas	common yellowthroat	bGeoTri	Aves	#4DBBD5
-8	Agelaius_phoeniceus		bAgePho	Aves	#4DBBD5
+8	Agelaius_phoeniceus	red-winged blackbird	bAgePho	Aves	#4DBBD5
 9	Haemorhous_mexicanus	house finch	bHaeMex	Aves	#4DBBD5
 10	Fringilla_coelebs	chaffinch	bFriCoe	Aves	#4DBBD5
-11	Passer_domesticus		bPasDom	Aves	#4DBBD5
+11	Passer_domesticus	house sparrow	bPasDom	Aves	#4DBBD5
 12	Taeniopygia_guttata	zebra finch	bTaeGut	Aves	#4DBBD5
 13	Lonchura_striata_domestica	Bengalese finch	bLonStr	Aves	#4DBBD5
 14	Vidua_chalybeata	village indigobird	bVidCha	Aves	#4DBBD5
@@ -23,14 +23,14 @@ idx	species	common_name	vgp_name	clade	clade_color
 21	Sylvia_atricapilla	Eurasian blackcap	bSylAtr	Aves	#4DBBD5
 22	Zosterops_lateralis	silver-eye	bZosLat	Aves	#4DBBD5
 23	Hirundo_rustica	barn swallow	bHirRus	Aves	#4DBBD5
-24	Poecile_atricapillus		bPoeAtr	Aves	#4DBBD5
+24	Poecile_atricapillus	black-capped chickadee	bPoeAtr	Aves	#4DBBD5
 25	Corvus_hawaiiensis	hawaiian crow	bCorHaw	Aves	#4DBBD5
 26	Corvus_moneduloides	New Caledonian crow	bCorMon	Aves	#4DBBD5
-27	Coloeus_monedula		bColMon	Aves	#4DBBD5
-28	Cyanocitta_cristata		bCyaCrs	Aves	#4DBBD5
-29	Lycocorax_pyrrhopterus		lycPyr	Aves	#4DBBD5
+27	Coloeus_monedula	western jackdaw	bColMon	Aves	#4DBBD5
+28	Cyanocitta_cristata	blue jay	bCyaCrs	Aves	#4DBBD5
+29	Lycocorax_pyrrhopterus	paradise crow	lycPyr	Aves	#4DBBD5
 30	Chiroxiphia_lanceolata	lance-tailed manakin	bChiLan	Aves	#4DBBD5
-31	Dixiphia_pipra		bDixPip	Aves	#4DBBD5
+31	Dixiphia_pipra	white-crowned manakin	bDixPip	Aves	#4DBBD5
 32	Willisornis_vidua	Xingu scale-backed antbird	bWilVid	Aves	#4DBBD5
 33	Acanthisitta_chloris	rifleman	bAcaChl	Aves	#4DBBD5
 34	Melopsittacus_undulatus	budgerigar	bMelUnd	Aves	#4DBBD5
@@ -53,17 +53,17 @@ idx	species	common_name	vgp_name	clade	clade_color
 51	Merops_nubicus	carmine bee-eater	bMerNub	Aves	#4DBBD5
 52	Bucorvus_abyssinicus	Abyssinian ground-hornbill	bBucAby	Aves	#4DBBD5
 53	Trogon_surrucura	Suruca trogon	bTroSur	Aves	#4DBBD5
-54	Leptosomus_discolor		bLepDis	Aves	#4DBBD5
+54	Leptosomus_discolor	cuckoo roller	bLepDis	Aves	#4DBBD5
 55	Haliaeetus_albicilla	white-tailed eagle	bHalAlb	Aves	#4DBBD5
 56	Buteo_buteo	common buzzard	bButBut	Aves	#4DBBD5
 57	Astur_gentilis	northern goshawk	bAstGen	Aves	#4DBBD5
 58	Harpia_harpyja	Harpy eagle	bHarHar	Aves	#4DBBD5
-59	Morphnus_guianensis		bMorGui	Aves	#4DBBD5
+59	Morphnus_guianensis	crested eagle	bMorGui	Aves	#4DBBD5
 60	Aquila_chrysaetos	European golden eagle	bAquChr	Aves	#4DBBD5
 61	Gypaetus_barbatus	lammergeier	bGypBar	Aves	#4DBBD5
-62	Sarcoramphus_papa		bSarPap	Aves	#4DBBD5
+62	Sarcoramphus_papa	king vulture	bSarPap	Aves	#4DBBD5
 63	Strix_aluco	Tawny owl	bStrAlu	Aves	#4DBBD5
-64	Athene_noctua		bAthNoc	Aves	#4DBBD5
+64	Athene_noctua	little owl	bAthNoc	Aves	#4DBBD5
 65	Larus_argentatus	Herring Gull	bLarArg	Aves	#4DBBD5
 66	Larus_michahellis	yellow-legged gull	bLarMic	Aves	#4DBBD5
 67	Larus_fuscus	Lesser black-backed gull	bLarFus	Aves	#4DBBD5
@@ -81,7 +81,7 @@ idx	species	common_name	vgp_name	clade	clade_color
 79	Porphyrio_hochstetteri	South Island takahē	bPorHoc	Aves	#4DBBD5
 80	Phalacrocorax_carbo	great cormorant	bPhaCar	Aves	#4DBBD5
 81	Gulosus_aristotelis	European shag	bGulAri	Aves	#4DBBD5
-82	Morus_bassanus		bMorBas	Aves	#4DBBD5
+82	Morus_bassanus	northern gannet	bMorBas	Aves	#4DBBD5
 83	Platalea_leucorodia	Eurasian spoonbill	bPlaLeu	Aves	#4DBBD5
 84	Theristicus_caerulescens	plumbeous ibis	bTheCae	Aves	#4DBBD5
 85	Pelecanus_crispus	Dalmatian pelican	bPelCri	Aves	#4DBBD5
@@ -91,24 +91,24 @@ idx	species	common_name	vgp_name	clade	clade_color
 89	Gavia_stellata	red-throated loon	bGavSte	Aves	#4DBBD5
 90	Rhynochetos_jubatus	kagu	bRhyJub	Aves	#4DBBD5
 91	Phaethon_aethereus	red-billed tropicbird	bPhaAeh	Aves	#4DBBD5
-92	Opisthocomus_hoazin		bOpiHoa	Aves	#4DBBD5
+92	Opisthocomus_hoazin	hoatzin	bOpiHoa	Aves	#4DBBD5
 93	Streptopelia_decaocto	Eurasian collared-dove	bStrDea	Aves	#4DBBD5
 94	Streptopelia_turtur	turtle dove	bStrTur	Aves	#4DBBD5
 95	Nesoenas_mayeri	pink pigeon	bNesMay	Aves	#4DBBD5
-96	Columba_livia		bColLiv	Aves	#4DBBD5
-97	Patagioenas_fasciata		bPatFas	Aves	#4DBBD5
-98	Caloenas_nicobarica		bCalNic	Aves	#4DBBD5
+96	Columba_livia	rock dove	bColLiv	Aves	#4DBBD5
+97	Patagioenas_fasciata	band-tailed pigeon	bPatFas	Aves	#4DBBD5
+98	Caloenas_nicobarica	Nicobar pigeon	bCalNic	Aves	#4DBBD5
 99	Pterocles_gutturalis	yellow-throated sandgrouse	bPteGut	Aves	#4DBBD5
 100	Phoenicopterus_ruber	American flamingo	bPhoRub	Aves	#4DBBD5
 101	Tauraco_erythrolophus	red-crested turaco	bTauEry	Aves	#4DBBD5
-102	Chlamydotis_macqueenii		bChlMac	Aves	#4DBBD5
+102	Chlamydotis_macqueenii	Macqueen's bustard	bChlMac	Aves	#4DBBD5
 103	Cuculus_canorus	common cuckoo	bCucCan	Aves	#4DBBD5
 104	Calypte_anna	Anna's hummingbird	bCalAnn	Aves	#4DBBD5
-105	Heliangelus_exortis		bHelExo	Aves	#4DBBD5
-106	Phaethornis_superciliosus		bPhaSup	Aves	#4DBBD5
+105	Heliangelus_exortis	tourmaline sunangel	bHelExo	Aves	#4DBBD5
+106	Phaethornis_superciliosus	long-tailed hermit	bPhaSup	Aves	#4DBBD5
 107	Apus_apus	Common swift	bApuApu	Aves	#4DBBD5
 108	Hemiprocne_comata	whiskered treeswift	bHemCom	Aves	#4DBBD5
-109	Aegotheles_albertisi		bAegAlb	Aves	#4DBBD5
+109	Aegotheles_albertisi	mountain owlet-nightjar	bAegAlb	Aves	#4DBBD5
 110	Podargus_strigoides	tawny frogmouth	bPodStr	Aves	#4DBBD5
 111	Nyctibius_grandis	great potoo	bNycGra	Aves	#4DBBD5
 112	Caprimulgus_europaeus	Eurasian nightjar	bCapEur	Aves	#4DBBD5
@@ -118,7 +118,7 @@ idx	species	common_name	vgp_name	clade	clade_color
 116	Netta_rufina	red-crested pochard	bNetRuf	Aves	#4DBBD5
 117	Anas_acuta	northern pintail	bAnaAcu	Aves	#4DBBD5
 118	Anas_platyrhynchos	mallard	bAnaPla	Aves	#4DBBD5
-119	Mergus_octosetaceus		bMerOct	Aves	#4DBBD5
+119	Mergus_octosetaceus	Brazilian merganser	bMerOct	Aves	#4DBBD5
 120	Bucephala_clangula	common goldeneye	bBucCla	Aves	#4DBBD5
 121	Clangula_hyemalis	long-tailed duck	bClaHye	Aves	#4DBBD5
 122	Anser_brachyrhynchus	Pink-footed goose	bAnsBra	Aves	#4DBBD5
@@ -128,32 +128,32 @@ idx	species	common_name	vgp_name	clade	clade_color
 126	Cygnus_olor	mute swan	bCygOlo	Aves	#4DBBD5
 127	Cygnus_columbianus	tundra swan	bCygCol	Aves	#4DBBD5
 128	Tetrao_urogallus	western capercaillie	bTetUro	Aves	#4DBBD5
-129	Lagopus_muta		bLagMut	Aves	#4DBBD5
+129	Lagopus_muta	rock ptarmigan	bLagMut	Aves	#4DBBD5
 130	Gallus_gallus	chicken	bGalGal	Aves	#4DBBD5
-131	Coturnix_chinensis		bCotChi	Aves	#4DBBD5
-132	Apteryx_mantelli		bAptMan	Aves	#4DBBD5
-133	Dromaius_novaehollandiae		bDroNov	Aves	#4DBBD5
+131	Coturnix_chinensis	king quail	bCotChi	Aves	#4DBBD5
+132	Apteryx_mantelli	North Island brown kiwi	bAptMan	Aves	#4DBBD5
+133	Dromaius_novaehollandiae	emu	bDroNov	Aves	#4DBBD5
 134	Rhea_pennata	lesser rhea	bPtePen	Aves	#4DBBD5
-135	Eudromia_elegans		bEudEle	Aves	#4DBBD5
-136	Struthio_camelus_australis		bStrCam	Aves	#4DBBD5
+135	Eudromia_elegans	elegant crested tinamou	bEudEle	Aves	#4DBBD5
+136	Struthio_camelus_australis	South African ostrich	bStrCam	Aves	#4DBBD5
 137	Alligator_mississippiensis	American alligator	rAllMis	Crocodilia	#3C5488
-138	Gavialis_gangeticus		rGavGan	Crocodilia	#3C5488
-139	Lepidochelys_olivacea		rLepOli	Testudines	#00A087
+138	Gavialis_gangeticus	gharial	rGavGan	Crocodilia	#3C5488
+139	Lepidochelys_olivacea	olive ridley sea turtle	rLepOli	Testudines	#00A087
 140	Lepidochelys_kempii	Kemp's ridley sea turtle	rLepKem	Testudines	#00A087
 141	Caretta_caretta	Loggerhead turtle	rCarCar	Testudines	#00A087
 142	Eretmochelys_imbricata	Hawksbill sea turtle	rEreImb	Testudines	#00A087
 143	Chelonia_mydas	Green sea turtle	rCheMyd	Testudines	#00A087
-144	Natator_depressus		rNatDep	Testudines	#00A087
+144	Natator_depressus	flatback sea turtle	rNatDep	Testudines	#00A087
 145	Dermochelys_coriacea	leatherback sea turtle	rDerCor	Testudines	#00A087
-146	Macrochelys_suwanniensis		rMacSuw	Testudines	#00A087
-147	Sternotherus_odoratus		rSteOdo	Testudines	#00A087
+146	Macrochelys_suwanniensis	Suwannee alligator snapping turtle	rMacSuw	Testudines	#00A087
+147	Sternotherus_odoratus	common musk turtle	rSteOdo	Testudines	#00A087
 148	Gopherus_evgoodei	Goode's thornscrub tortoise	rGopEvg	Testudines	#00A087
 149	Gopherus_flavomarginatus	Mexican gopher tortoise	rGopFla	Testudines	#00A087
-150	Pangshura_tecta		rPanTec	Testudines	#00A087
+150	Pangshura_tecta	Indian roofed turtle	rPanTec	Testudines	#00A087
 151	Malaclemys_terrapin	diamondback terrapin	rMalTer	Testudines	#00A087
 152	Emys_orbicularis	European pond turtle	rEmyOrb	Testudines	#00A087
 153	Carettochelys_insculpta	pig-nosed turtle	rCarIns	Testudines	#00A087
-154	Myuchelys_georgesi		rMyuGeo	Testudines	#00A087
+154	Myuchelys_georgesi	Bellinger River snapping turtle	rMyuGeo	Testudines	#00A087
 155	Podocnemis_expansa	giant South American turtle	rPodExp	Testudines	#00A087
 156	Podarcis_erhardii	Erhard's wall lizard	rPodErh	Lepidosauria	#F39B7F
 157	Podarcis_cretensis	cretan wall lizard	rPodCre	Lepidosauria	#F39B7F
@@ -179,18 +179,18 @@ idx	species	common_name	vgp_name	clade	clade_color
 177	Vipera_berus	adder	rVipBer	Lepidosauria	#F39B7F
 178	Vipera_latastei	snub-nosed viper	rVipLat	Lepidosauria	#F39B7F
 179	Liasis_olivaceus	olive python	rLiaOli	Lepidosauria	#F39B7F
-180	Candoia_aspera		rCanAsp	Lepidosauria	#F39B7F
-181	Cyclura_pinguis		rCycPin	Lepidosauria	#F39B7F
-182	Anolis_sagrei		rAnoSag	Lepidosauria	#F39B7F
-183	Bradypodion_pumilum		rBraPum	Lepidosauria	#F39B7F
+180	Candoia_aspera	viper boa	rCanAsp	Lepidosauria	#F39B7F
+181	Cyclura_pinguis	Anegada iguana	rCycPin	Lepidosauria	#F39B7F
+182	Anolis_sagrei	brown anole	rAnoSag	Lepidosauria	#F39B7F
+183	Bradypodion_pumilum	Cape dwarf chameleon	rBraPum	Lepidosauria	#F39B7F
 184	Furcifer_pardalis	panther chameleon	rFurPar	Lepidosauria	#F39B7F
 185	Elgaria_multicarinata_webbii	southern alligator lizard	rElgMul	Lepidosauria	#F39B7F
-186	Anniella_stebbinsi		rAnnSte	Lepidosauria	#F39B7F
+186	Anniella_stebbinsi	southern California legless lizard	rAnnSte	Lepidosauria	#F39B7F
 187	Shinisaurus_crocodilurus	Chinese crocodile lizard	rShiCro	Lepidosauria	#F39B7F
-188	Tiliqua_scincoides		rTilSci	Lepidosauria	#F39B7F
+188	Tiliqua_scincoides	blue-tongued skink	rTilSci	Lepidosauria	#F39B7F
 189	Euleptes_europaea	tarantolino	rEulEur	Lepidosauria	#F39B7F
 190	Eublepharis_macularius	leopard gecko	rEubMac	Lepidosauria	#F39B7F
-191	Dibamus_smithi		rDibSmi	Lepidosauria	#F39B7F
+191	Dibamus_smithi	Smith's blind lizard	rDibSmi	Lepidosauria	#F39B7F
 192	Globicephala_melas	long-finned pilot whale	mGloMel	Mammalia	#E64B35
 193	Pseudorca_crassidens	false killer whale	mPseCra	Mammalia	#E64B35
 194	Grampus_griseus	Risso's dolphin	mGraGri	Mammalia	#E64B35
@@ -203,31 +203,31 @@ idx	species	common_name	vgp_name	clade	clade_color
 201	Phocoena_phocoena	harbor porpoise	mPhoPho	Mammalia	#E64B35
 202	Phocoena_sinus	vaquita	mPhoSin	Mammalia	#E64B35
 203	Monodon_monocero	narwhal	mMonMon	Mammalia	#E64B35
-204	Inia_geoffrensis		mIniGeo	Mammalia	#E64B35
+204	Inia_geoffrensis	Amazon river dolphin	mIniGeo	Mammalia	#E64B35
 205	Mesoplodon_bidens	Sowerby's beaked whale	mMesBid	Mammalia	#E64B35
 206	Mesoplodon_mirus	True's beaked whale	mMesMir	Mammalia	#E64B35
 207	Mesoplodon_densirostris	Blainville's beaked whale	mMesDen	Mammalia	#E64B35
 208	Hyperoodon_ampullatus	northern bottlenose whale	mHypAmp	Mammalia	#E64B35
-209	Kogia_breviceps		mKogBre	Mammalia	#E64B35
+209	Kogia_breviceps	pygmy sperm whale	mKogBre	Mammalia	#E64B35
 210	Balaenoptera_borealis	sei whale	mBalBor	Mammalia	#E64B35
-211	Balaenoptera_ricei		mBalRic	Mammalia	#E64B35
+211	Balaenoptera_ricei	Rice's whale	mBalRic	Mammalia	#E64B35
 212	Balaenoptera_musculus	blue whale	mBalMus	Mammalia	#E64B35
 213	Megaptera_novaeangliae	humpback whale	mMegNov	Mammalia	#E64B35
 214	Balaenoptera_physalus	Fin whale	mBalPhy	Mammalia	#E64B35
 215	Eschrichtius_robustus	grey whale	mEscRob	Mammalia	#E64B35
 216	Balaenoptera_acutorostrata	minke whale	mBalAcu	Mammalia	#E64B35
 217	Eubalaena_glacialis	North Atlantic right whale	mEubGla	Mammalia	#E64B35
-218	Hippopotamus_amphibius		mHipAmp	Mammalia	#E64B35
+218	Hippopotamus_amphibius	hippopotamus	mHipAmp	Mammalia	#E64B35
 219	Ovis_aries	domestic sheep	mOviAri	Mammalia	#E64B35
 220	Ovis_canadensis	bighorn sheep	mOviCan	Mammalia	#E64B35
 221	Capra_hircus	goat	mCapHir	Mammalia	#E64B35
 222	Bos_taurus	cattle	mBosTau	Mammalia	#E64B35
 223	Cervus_elaphus	red deer	mCerEla	Mammalia	#E64B35
-224	Dama_dama		mDamDam	Mammalia	#E64B35
+224	Dama_dama	fallow deer	mDamDam	Mammalia	#E64B35
 225	Muntiacus_reevesi	Reeves' muntjac	mMunRee	Mammalia	#E64B35
 226	Sus_scrofa	pig	mSusScr	Mammalia	#E64B35
-227	Camelus_dromedarius		mCamDro	Mammalia	#E64B35
-228	Mustela_lutreola		mMusLut	Mammalia	#E64B35
+227	Camelus_dromedarius	dromedary	mCamDro	Mammalia	#E64B35
+228	Mustela_lutreola	European mink	mMusLut	Mammalia	#E64B35
 229	Mustela_nivalis_vulgaris	least weasel	mMusNiv	Mammalia	#E64B35
 230	Mustela_erminea	stoat	mMusErm	Mammalia	#E64B35
 231	Neogale_vison	American mink	mNeoVis	Mammalia	#E64B35
@@ -241,11 +241,11 @@ idx	species	common_name	vgp_name	clade	clade_color
 239	Canis_lupus_familiaris	domestic dog	mCanLupFam	Mammalia	#E64B35
 240	Lycaon_pictus	African wild dog	mLycPic	Mammalia	#E64B35
 241	Vulpes_vulpes	red fox	mVulVul	Mammalia	#E64B35
-242	Panthera_onca		mPanOnc	Mammalia	#E64B35
+242	Panthera_onca	jaguar	mPanOnc	Mammalia	#E64B35
 243	Neofelis_nebulosa	Clouded leopard	mNeoNeb	Mammalia	#E64B35
 244	Lynx_canadensis	Canada lynx	mLynCan	Mammalia	#E64B35
 245	Manis_pentadactyla	Chinese pangolin	mManPen	Mammalia	#E64B35
-246	Tapirus_indicus		mTapInd	Mammalia	#E64B35
+246	Tapirus_indicus	Malayan tapir	mTapInd	Mammalia	#E64B35
 247	Diceros_bicornis_minor	black rhinoceros	mDicBic	Mammalia	#E64B35
 248	Equus_caballus	horse	mEquCab	Mammalia	#E64B35
 249	Pipistrellus_pygmaeus	soprano pipistrelle	mPipPyg	Mammalia	#E64B35
@@ -257,7 +257,7 @@ idx	species	common_name	vgp_name	clade	clade_color
 255	Vespertilio_murinus	particolored bat	mVesMur	Mammalia	#E64B35
 256	Eptesicus_fuscus	big brown bat	mEptFus	Mammalia	#E64B35
 257	Cnephaeus_nilssonii_	northern bat	mCneNil	Mammalia	#E64B35
-258	Corynorhinus_townsendii		mCorTow	Mammalia	#E64B35
+258	Corynorhinus_townsendii	Townsend's big-eared bat	mCorTow	Mammalia	#E64B35
 259	Plecotus_auritus	brown big-eared bat	mPleAur	Mammalia	#E64B35
 260	Antrozous_pallidus	pallid bat	mAntPal	Mammalia	#E64B35
 261	Myotis_myotis	Greater mouse-eared bat	mMyoMyo	Mammalia	#E64B35
@@ -302,25 +302,25 @@ idx	species	common_name	vgp_name	clade	clade_color
 300	Micromys_minutus	European harvest mouse	mMicMin	Mammalia	#E64B35
 301	Acomys_russatus	golden spiny mouse	mAcoRus	Mammalia	#E64B35
 302	Acomys_minous	Cretan spiny mouse	mAcoMin	Mammalia	#E64B35
-303	Microtus_pennsylvanicus		mMicPen	Mammalia	#E64B35
+303	Microtus_pennsylvanicus	meadow vole	mMicPen	Mammalia	#E64B35
 304	Chionomys_nivalis	European snow vole	mChiNiv	Mammalia	#E64B35
 305	Arvicola_amphibius	European water vole	mArvAmp	Mammalia	#E64B35
 306	Onychomys_torridus	southern grasshopper mouse	mOnyTor	Mammalia	#E64B35
-307	Peromyscus_maniculatus		mPerMan	Mammalia	#E64B35
+307	Peromyscus_maniculatus	deer mouse	mPerMan	Mammalia	#E64B35
 308	Jaculus_jaculus	lesser Egyptian jerboa	mJacJac	Mammalia	#E64B35
-309	Castor_canadensis		mCasCan	Mammalia	#E64B35
-310	Thomomys_bottae		mThoBot	Mammalia	#E64B35
-311	Callospermophilus_lateralis		mCalLat	Mammalia	#E64B35
-312	Marmota_flaviventris		mMarFla	Mammalia	#E64B35
+309	Castor_canadensis	North American beaver	mCasCan	Mammalia	#E64B35
+310	Thomomys_bottae	Botta's pocket gopher	mThoBot	Mammalia	#E64B35
+311	Callospermophilus_lateralis	golden-mantled ground squirrel	mCalLat	Mammalia	#E64B35
+312	Marmota_flaviventris	yellow-bellied marmot	mMarFla	Mammalia	#E64B35
 313	Spermophilus_citellus	European suslik	mSpeCit	Mammalia	#E64B35
-314	Urocitellus_parryii		mUroPar	Mammalia	#E64B35
+314	Urocitellus_parryii	Arctic ground squirrel	mUroPar	Mammalia	#E64B35
 315	Sciurus_vulgaris	Eurasian red squirrel	mSciVul	Mammalia	#E64B35
 316	Sciurus_carolinensis_	eastern gray squirrel	mSciCar	Mammalia	#E64B35
 317	Muscardinus_avellanarius	hazel dormouse	mMusAve	Mammalia	#E64B35
 318	Erethizon_dorsatum	North American porcupine	mEreDor	Mammalia	#E64B35
-319	Ctenodactylus_gundi		mCteGun	Mammalia	#E64B35
+319	Ctenodactylus_gundi	common gundi	mCteGun	Mammalia	#E64B35
 320	Oryctolagus_cuniculus	rabbit	mOryCun	Mammalia	#E64B35
-321	Ochotona_princeps		mOchPri	Mammalia	#E64B35
+321	Ochotona_princeps	American pika	mOchPri	Mammalia	#E64B35
 322	Pan_troglodytes	chimpanzee	mPanTro	Mammalia	#E64B35
 323	Pan_paniscus	bonobo	mPanPan	Mammalia	#E64B35
 324	Homo_sapiens	human	mHomSap	Mammalia	#E64B35
@@ -329,26 +329,26 @@ idx	species	common_name	vgp_name	clade	clade_color
 327	Pongo_pygmaeus	Bornean orangutan	mPonPyg	Mammalia	#E64B35
 328	Symphalangus_syndactylus	siamang gibbon	mSymSyn	Mammalia	#E64B35
 329	Macaca_fascicularis	crab-eating macaque	mMacFas	Mammalia	#E64B35
-330	Macaca_nemestrina		mMacNem	Mammalia	#E64B35
+330	Macaca_nemestrina	southern pig-tailed macaque	mMacNem	Mammalia	#E64B35
 331	Callithrix_jacchus	common marmoset	mCalJac	Mammalia	#E64B35
-332	Saimiri_boliviensis		mSaiBol	Mammalia	#E64B35
+332	Saimiri_boliviensis	black-capped squirrel monkey	mSaiBol	Mammalia	#E64B35
 333	Lemur_catta	ring-tailed lemur	mLemCat	Mammalia	#E64B35
 334	Nycticebus_coucang	slow loris	mNycCou	Mammalia	#E64B35
 335	Cynocephalus_volans	Philippine flying lemur	mCynVol	Mammalia	#E64B35
-336	Tupaia_tana		mTupTan	Mammalia	#E64B35
+336	Tupaia_tana	large treeshrew	mTupTan	Mammalia	#E64B35
 337	Elephas_maximus_indicus	Asian elephant	mEleMax	Mammalia	#E64B35
-338	Loxodonta_africana		mLoxAfr	Mammalia	#E64B35
+338	Loxodonta_africana	African elephant	mLoxAfr	Mammalia	#E64B35
 339	Heterohyrax_brucei	Yellow-spotted hyrax	mHetBru	Mammalia	#E64B35
-340	Dugong_dugon		mDugDug	Mammalia	#E64B35
+340	Dugong_dugon	dugong	mDugDug	Mammalia	#E64B35
 341	Trichechus_inunguis	Amazonian manatee	mTriInu	Mammalia	#E64B35
-342	Rhynchocyon_petersi		mRhyPet	Mammalia	#E64B35
+342	Rhynchocyon_petersi	black and rufous elephant shrew	mRhyPet	Mammalia	#E64B35
 343	Choloepus_didactylus	southern two-toed sloth	mChoDid	Mammalia	#E64B35
 344	Tamandua_tetradactyla	southern tamandua	mTamTet	Mammalia	#E64B35
 345	Dasypus_novemcinctus	nine-banded armadillo	mDasNov	Mammalia	#E64B35
 346	Macropus_eugenii	tammar wallaby	mMacEug	Mammalia	#E64B35
 347	Trichosurus_vulpecula	common brushtail possum	mTriVul	Mammalia	#E64B35
-348	Phascolarctos_cinereus		mPhaCin	Mammalia	#E64B35
-349	Notoryctes_typhlops		mNotTyp	Mammalia	#E64B35
+348	Phascolarctos_cinereus	koala	mPhaCin	Mammalia	#E64B35
+349	Notoryctes_typhlops	southern marsupial mole	mNotTyp	Mammalia	#E64B35
 350	Macrotis_lagotis	greater bilby	mMacLag	Mammalia	#E64B35
 351	Dasyurus_maculatus	tiger quoll	mDasMac	Mammalia	#E64B35
 352	Sarcophilus_harrisii	Tasmanian devil	mSarHar	Mammalia	#E64B35
@@ -357,26 +357,26 @@ idx	species	common_name	vgp_name	clade	clade_color
 355	Monodelphis_domestica	gray short-tailed opossum	mMonDom	Mammalia	#E64B35
 356	Ornithorhynchus_anatinus	platypus	mOrnAna	Mammalia	#E64B35
 357	Tachyglossus_aculeatus	short-beaked echidna	mTacAcu	Mammalia	#E64B35
-358	Anomaloglossus_baeobatrachus		aAnoBae	Amphibia	#8491B4
-359	Ranitomeya_imitator		aRanImi	Amphibia	#8491B4
+358	Anomaloglossus_baeobatrachus	Pebas stubfoot toad	aAnoBae	Amphibia	#8491B4
+359	Ranitomeya_imitator	mimic poison frog	aRanImi	Amphibia	#8491B4
 360	Leptodactylus_fuscus	rufous frog	aLepFus	Amphibia	#8491B4
-361	Engystomops_pustulosus		aEngPut	Amphibia	#8491B4
+361	Engystomops_pustulosus	tungara frog	aEngPut	Amphibia	#8491B4
 362	Bufo_bufo	common toad	aBufBuf	Amphibia	#8491B4
-363	Eleutherodactylus_coqui		aEleCoq	Amphibia	#8491B4
+363	Eleutherodactylus_coqui	common coqui	aEleCoq	Amphibia	#8491B4
 364	Dendropsophus_ebraccatus	hourglass treefrog	aDenEbr	Amphibia	#8491B4
-365	Hyla_sarda		aHylSar	Amphibia	#8491B4
-366	Mixophyes_fleayi		aMixFle	Amphibia	#8491B4
+365	Hyla_sarda	Sardinian tree frog	aHylSar	Amphibia	#8491B4
+366	Mixophyes_fleayi	Fleay's barred frog	aMixFle	Amphibia	#8491B4
 367	Pseudophryne_corroboree	corroboree frog	aPseCor	Amphibia	#8491B4
 368	Pelophylax_lessonae	pool frog	aPelLes	Amphibia	#8491B4
 369	Rana_temporaria	common frog	aRanTem	Amphibia	#8491B4
-370	Mantella_aurantiaca		aManAur	Amphibia	#8491B4
+370	Mantella_aurantiaca	golden mantella	aManAur	Amphibia	#8491B4
 371	Hyperolius_riggenbachi	Riggenbach's reed frog	aHypRig	Amphibia	#8491B4
 372	Gastrophryne_carolinensis	eastern narrow-mouthed toad	aGasCar	Amphibia	#8491B4
-373	Pelobates_fuscus		aPelFus	Amphibia	#8491B4
-374	Pelodytes_ibericus		aPelIbe	Amphibia	#8491B4
+373	Pelobates_fuscus	common spadefoot toad	aPelFus	Amphibia	#8491B4
+374	Pelodytes_ibericus	Iberian parsley frog	aPelIbe	Amphibia	#8491B4
 375	Spea_bombifrons	plains spadefoot toad	aSpeBom	Amphibia	#8491B4
-376	Xenopus_petersii		aXenPet	Amphibia	#8491B4
-377	Rhinophrynus_dorsalis		aRhiDor	Amphibia	#8491B4
+376	Xenopus_petersii	Peters' clawed frog	aXenPet	Amphibia	#8491B4
+377	Rhinophrynus_dorsalis	Mexican burrowing toad	aRhiDor	Amphibia	#8491B4
 378	Bombina_bombina	European fire-bellied toad	aBomBom	Amphibia	#8491B4
 379	Bombina_variegata	yellow-bellied toad	aBomVar	Amphibia	#8491B4
 380	Discoglossus_pictus	painted frog	aDisPic	Amphibia	#8491B4
@@ -384,13 +384,13 @@ idx	species	common_name	vgp_name	clade	clade_color
 382	Lissotriton_vulgaris	common newt	aLisVul	Amphibia	#8491B4
 383	Lissotriton_helveticus	palmate newt	aLisHel	Amphibia	#8491B4
 384	Triturus_cristatus	warty newt	aTriCri	Amphibia	#8491B4
-385	Pleurodeles_waltl		aPleWal	Amphibia	#8491B4
-386	Ambystoma_mexicanum_x_Ambystoma_tigrinum		aAmbMet	Amphibia	#8491B4
+385	Pleurodeles_waltl	Iberian ribbed newt	aPleWal	Amphibia	#8491B4
+386	Ambystoma_mexicanum_x_Ambystoma_tigrinum	axolotl hybrid	aAmbMet	Amphibia	#8491B4
 387	Microcaecilia_unicolor	tiny Cayenne caecilian	aMicUni	Amphibia	#8491B4
 388	Geotrypetes_seraphini	Gaboon caecilian	aGeoSer	Amphibia	#8491B4
 389	Rhinatrema_bivittatum	two-lined caecilian	aRhiBiv	Amphibia	#8491B4
 390	Protopterus_annectens	West African lungfish	fProAnn	Sarcopterygii	#91D1C2
-391	Latimeria_chalumnae		fLatCha	Sarcopterygii	#91D1C2
+391	Latimeria_chalumnae	coelacanth	fLatCha	Sarcopterygii	#91D1C2
 392	Acanthopagrus_schlegelii	blackhead seabream	fAcaSch	Actinopterygii	#B09C85
 393	Acanthopagrus_latus	yellowfin seabream	fAcaLat	Actinopterygii	#B09C85
 394	Sparus_aurata	gilthead seabream	fSpaAur	Actinopterygii	#B09C85
@@ -400,12 +400,12 @@ idx	species	common_name	vgp_name	clade	clade_color
 398	Symphorus_nematophorus	chinamanfish	fSymNem	Actinopterygii	#B09C85
 399	Pristipomoides_typus	sharptooth jobfish	fPriTyp	Actinopterygii	#B09C85
 400	Chelmon_rostratus	copperband butterflyfish	fCheRos	Actinopterygii	#B09C85
-401	Chaetodon_trifascialis		fChaTrf	Actinopterygii	#B09C85
+401	Chaetodon_trifascialis	chevron butterflyfish	fChaTrf	Actinopterygii	#B09C85
 402	Takifugu_rubripes	torafugu	fTakRub	Actinopterygii	#B09C85
 403	Antennarius_maculatus	warty frogfish	fAntMac	Actinopterygii	#B09C85
 404	Scatophagus_argus	spotted scat	fScaArg	Actinopterygii	#B09C85
 405	Lateolabrax_maculatus	spotted sea bass	fLatMac	Actinopterygii	#B09C85
-406	Pempheris_klunzingeri		fPemKlu	Actinopterygii	#B09C85
+406	Pempheris_klunzingeri	roughscale bullseye	fPemKlu	Actinopterygii	#B09C85
 407	Labrus_bergylta	ballan wrasse	fLabBer	Actinopterygii	#B09C85
 408	Labrus_mixtus	cuckoo wrasse	fLabMix	Actinopterygii	#B09C85
 409	Symphodus_melops	corkwing wrasse	fSymMel	Actinopterygii	#B09C85
@@ -425,7 +425,7 @@ idx	species	common_name	vgp_name	clade	clade_color
 423	Cyclopterus_lumpus	lumpfish	fCycLum	Actinopterygii	#B09C85
 424	Taurulus_bubalis	long-spined sea scorpion	fTauBub	Actinopterygii	#B09C85
 425	Eutrigla_gurnardus	grey gurnard	fEutGur	Actinopterygii	#B09C85
-426	Sebastes_fasciatus		fSebFas	Actinopterygii	#B09C85
+426	Sebastes_fasciatus	Acadian redfish	fSebFas	Actinopterygii	#B09C85
 427	Sebastes_umbrosus	honeycomb rockfish	fSebUmb	Actinopterygii	#B09C85
 428	Cottoperca_gobio	channel bull blenny	fCotGob	Actinopterygii	#B09C85
 429	Notothenia_rossii_	marbled rockcod	fNotRos	Actinopterygii	#B09C85
@@ -433,8 +433,8 @@ idx	species	common_name	vgp_name	clade	clade_color
 431	Epinephelus_lanceolatus	giant grouper	fEpiLan	Actinopterygii	#B09C85
 432	Epinephelus_rankini	blackspotted rockcod	fEpiRan	Actinopterygii	#B09C85
 433	Menidia_menidia	Atlantic silverside	fMenMen	Actinopterygii	#B09C85
-434	Odontesthes_bonariensis		fOdoBon	Actinopterygii	#B09C85
-435	Telmatherina_bonti		fTelBon	Actinopterygii	#B09C85
+434	Odontesthes_bonariensis	Argentine silverside	fOdoBon	Actinopterygii	#B09C85
+435	Telmatherina_bonti	Bonti's sailfin silverside	fTelBon	Actinopterygii	#B09C85
 436	Melanotaenia_boesemani	Boeseman's rainbowfish	fMelBoe	Actinopterygii	#B09C85
 437	Xenentodon_cancila	freshwater garfish	fXenCan	Actinopterygii	#B09C85
 438	Girardinichthys_multiradiatus	dark-edged splitfin	fGirMul	Actinopterygii	#B09C85
@@ -442,7 +442,7 @@ idx	species	common_name	vgp_name	clade	clade_color
 440	Anableps_anableps	largescale foureyes	fAnaAna	Actinopterygii	#B09C85
 441	Aulonocara_stuartgranti	flavescent peacock	fAulStu	Actinopterygii	#B09C85
 442	Astatotilapia_calliptera	Eastern happy	fAstCal	Actinopterygii	#B09C85
-443	Rhamphochromis_sp._chilingali		fRhaChi	Actinopterygii	#B09C85
+443	Rhamphochromis_sp._chilingali	Chilingali barracuda cichlid	fRhaChi	Actinopterygii	#B09C85
 444	Archocentrus_centrarchus	flier cichlid	fArcCen	Actinopterygii	#B09C85
 445	Pholidichthys_leucotaenia	Convict blenny	fPhoLeu	Actinopterygii	#B09C85
 446	Chelon_labrosus	thicklip grey mullet	fCheLab	Actinopterygii	#B09C85
@@ -472,11 +472,11 @@ idx	species	common_name	vgp_name	clade	clade_color
 470	Scomber_japonicus	chub mackerel	fScoJap	Actinopterygii	#B09C85
 471	Scomber_scombrus	Atlantic mackerel	fScoSco	Actinopterygii	#B09C85
 472	Arripis_georgiana	Australian herring	fArrGeo	Actinopterygii	#B09C85
-473	Synchiropus_picturatus		fSynPic	Actinopterygii	#B09C85
-474	Neosynchiropus_ocellatus		fNeoOce	Actinopterygii	#B09C85
+473	Synchiropus_picturatus	picturesque dragonet	fSynPic	Actinopterygii	#B09C85
+474	Neosynchiropus_ocellatus	ocellated dragonet	fNeoOce	Actinopterygii	#B09C85
 475	Syngnathus_typhle	broadnosed pipefish	fSynTyp	Actinopterygii	#B09C85
 476	Syngnathus_acus	greater pipefish	fSynAcu	Actinopterygii	#B09C85
-477	Aulostomus_maculatus		fAulMac	Actinopterygii	#B09C85
+477	Aulostomus_maculatus	trumpetfish	fAulMac	Actinopterygii	#B09C85
 478	Gobius_niger	black goby	fGobNig	Actinopterygii	#B09C85
 479	Periophthalmus_magnuspinnatus	Korean giant-fin mudskipper	fPerMag	Actinopterygii	#B09C85
 480	Sphaeramia_orbicularis	orbiculate cardinalfish	fSphaOr	Actinopterygii	#B09C85
@@ -484,16 +484,16 @@ idx	species	common_name	vgp_name	clade	clade_color
 482	Poromitra_crassiceps	crested bigscale	fPorCra	Actinopterygii	#B09C85
 483	Centroberyx_gerrardi	bight redfish	fCenGer	Actinopterygii	#B09C85
 484	Myripristis_murdjan	pinecone soldierfish	fMyrMur	Actinopterygii	#B09C85
-485	Diretmus_argenteus		fDirArg	Actinopterygii	#B09C85
-486	Polymixia_lowei		fPolLow	Actinopterygii	#B09C85
+485	Diretmus_argenteus	silver spinyfin	fDirArg	Actinopterygii	#B09C85
+486	Polymixia_lowei	beardfish	fPolLow	Actinopterygii	#B09C85
 487	Polymixia_cf._hollisterae	beardfish	fPolHol	Actinopterygii	#B09C85
-488	Lampris_incognitus		fLamInc	Actinopterygii	#B09C85
+488	Lampris_incognitus	smalleye opah	fLamInc	Actinopterygii	#B09C85
 489	Gadus_morhua	Atlantic cod	fGadMor	Actinopterygii	#B09C85
 490	Pollachius_pollachius	pollack	fPolPol	Actinopterygii	#B09C85
 491	Micromesistius_poutassou	blue whiting	fMicPou	Actinopterygii	#B09C85
 492	Melanonus_zugmayeri	arrowtail	fMelZug	Actinopterygii	#B09C85
 493	Zeus_faber	John Dory	fZeuFab	Actinopterygii	#B09C85
-494	Amblyopsis_spelaea		fAmbSpe	Actinopterygii	#B09C85
+494	Amblyopsis_spelaea	northern cavefish	fAmbSpe	Actinopterygii	#B09C85
 495	Protomyctophum_bolini	Bolin's lanternfish	fProBol	Actinopterygii	#B09C85
 496	Protomyctophum_parallelum_	parallel lanternfish	fProPar	Actinopterygii	#B09C85
 497	Electrona_antarctica	Antarctic lanternfish	fEleAnt	Actinopterygii	#B09C85
@@ -506,10 +506,10 @@ idx	species	common_name	vgp_name	clade	clade_color
 504	Osmerus_eperlanus	European smelt	fOsmEpe	Actinopterygii	#B09C85
 505	Borostomias_antarcticus	large-eye snaggletooth	fBorAnt	Actinopterygii	#B09C85
 506	Salmo_trutta	brown trout	fSalTru	Actinopterygii	#B09C85
-507	Salvelinus_alpinus		fSalAlp	Actinopterygii	#B09C85
+507	Salvelinus_alpinus	Arctic char	fSalAlp	Actinopterygii	#B09C85
 508	Coregonus_lavaretus	common whitefish	fCorLav	Actinopterygii	#B09C85
 509	Esox_lucius	northern pike	fEsoLuc	Actinopterygii	#B09C85
-510	Nansenia_antarctica		fNanAnt	Actinopterygii	#B09C85
+510	Nansenia_antarctica	Antarctic barrelfish	fNanAnt	Actinopterygii	#B09C85
 511	Argentina_silus	greater argentine	fArgSil	Actinopterygii	#B09C85
 512	Scardinius_erythrophthalmus	rudd	fScaEry	Actinopterygii	#B09C85
 513	Squalius_cephalus	European chub	fSquCep	Actinopterygii	#B09C85
@@ -517,7 +517,7 @@ idx	species	common_name	vgp_name	clade	clade_color
 515	Abramis_brama	common bream	fAbrBra	Actinopterygii	#B09C85
 516	Leuciscus_leuciscus	common dace	fLeuLeu	Actinopterygii	#B09C85
 517	Phoxinus_phoxinus	Eurasian minnow	fPhoPho	Actinopterygii	#B09C85
-518	Cyprinella_venusta		fCypVen	Actinopterygii	#B09C85
+518	Cyprinella_venusta	blacktail shiner	fCypVen	Actinopterygii	#B09C85
 519	Rhinogobio_nasutus	Chinese lizard gudgeon	fRhiNas	Actinopterygii	#B09C85
 520	Gobio_gobio	gudgeon	fGobGob	Actinopterygii	#B09C85
 521	Barbus_barbus	barbel	fBarBab	Actinopterygii	#B09C85
@@ -528,10 +528,10 @@ idx	species	common_name	vgp_name	clade	clade_color
 526	Neoarius_graeffei	lesser salmon catfish	fNeoGra	Actinopterygii	#B09C85
 527	Clarias_gariepinus	African sharptooth catfish	fClaGar	Actinopterygii	#B09C85
 528	Silurus_aristotelis	Aristotle's catfish	fSilAri	Actinopterygii	#B09C85
-529	Trichomycterus_rosablanca		fTriRos	Actinopterygii	#B09C85
+529	Trichomycterus_rosablanca	white rose pencil catfish	fTriRos	Actinopterygii	#B09C85
 530	Pygocentrus_nattereri	red-bellied piranha	fPygNat	Actinopterygii	#B09C85
 531	Hoplias_malabaricus	trahira	fHopMal	Actinopterygii	#B09C85
-532	Salminus_brasiliensis		fSalBra	Actinopterygii	#B09C85
+532	Salminus_brasiliensis	dorado	fSalBra	Actinopterygii	#B09C85
 533	Astyanax_mexicanus	Mexican tetra	fAstMex	Actinopterygii	#B09C85
 534	Electrophorus_electricus	electric eel	fEleEle	Actinopterygii	#B09C85
 535	Chanos_chanos	milkfish	fChaCha	Actinopterygii	#B09C85
@@ -544,8 +544,8 @@ idx	species	common_name	vgp_name	clade	clade_color
 542	Conger_conger	European conger	fConCon	Actinopterygii	#B09C85
 543	Megalops_cyprinoides	Indo-Pacific tarpon	fMegCyp	Actinopterygii	#B09C85
 544	Scleropages_formosus	golden arowana	fSclFor	Actinopterygii	#B09C85
-545	Lepisosteus_oculatus		fLepOcu	Actinopterygii	#B09C85
-546	Amia_calva		fAmiCal	Actinopterygii	#B09C85
+545	Lepisosteus_oculatus	spotted gar	fLepOcu	Actinopterygii	#B09C85
+546	Amia_calva	bowfin	fAmiCal	Actinopterygii	#B09C85
 547	Acipenser_ruthenus	sterlet	fAciRut	Actinopterygii	#B09C85
 548	Erpetoichthys_calabaricus	reedfish	fErpCal	Actinopterygii	#B09C85
 549	Carcharodon_carcharias	great white shark	sCarCar	Chondrichthyes	#7E6148
@@ -553,17 +553,17 @@ idx	species	common_name	vgp_name	clade	clade_color
 551	Scyliorhinus_canicula	lesser-spotted catshark	sScyCan	Chondrichthyes	#7E6148
 552	Mustelus_asterias	starry smooth-hound	sMusAst	Chondrichthyes	#7E6148
 553	Hemiscyllium_ocellatum	epaulette shark	sHemOce	Chondrichthyes	#7E6148
-554	Stegostoma_tigrinum		sSteFas	Chondrichthyes	#7E6148
-555	Heterodontus_francisci		sHetFra	Chondrichthyes	#7E6148
-556	Pristiophorus_japonicus		sPriJap	Chondrichthyes	#7E6148
-557	Heptranchias_perlo		sHepPer	Chondrichthyes	#7E6148
-558	Mobula_birostris		sMobBir	Chondrichthyes	#7E6148
+554	Stegostoma_tigrinum	zebra shark	sSteFas	Chondrichthyes	#7E6148
+555	Heterodontus_francisci	horn shark	sHetFra	Chondrichthyes	#7E6148
+556	Pristiophorus_japonicus	Japanese sawshark	sPriJap	Chondrichthyes	#7E6148
+557	Heptranchias_perlo	sharpnose sevengill shark	sHepPer	Chondrichthyes	#7E6148
+558	Mobula_birostris	giant oceanic manta ray	sMobBir	Chondrichthyes	#7E6148
 559	Hypanus_sabinus	Atlantic stingray	sHypSab	Chondrichthyes	#7E6148
 560	Pristis_pectinata	smalltooth sawfish	sPriPec	Chondrichthyes	#7E6148
-561	Narcine_bancroftii		sNarBan	Chondrichthyes	#7E6148
+561	Narcine_bancroftii	lesser electric ray	sNarBan	Chondrichthyes	#7E6148
 562	Amblyraja_radiata	Thorny skate	sAmbRad	Chondrichthyes	#7E6148
 563	Raja_brachyura	blonde ray	sRajBra	Chondrichthyes	#7E6148
-564	Hydrolagus_colliei		sHydCol	Chondrichthyes	#7E6148
+564	Hydrolagus_colliei	spotted ratfish	sHydCol	Chondrichthyes	#7E6148
 565	Petromyzon_marinus	sea lamprey	kPetMar	Cyclostomata	#DC0000
 566	Lampetra_fluviatilis	European river lamprey	kcLamFluv	Cyclostomata	#DC0000
 567	Myxine_glutinosa	Atlantic hagfish	kmMyxGlut	Cyclostomata	#DC0000
@@ -579,4 +579,4 @@ idx	species	common_name	vgp_name	clade	clade_color
 577	Branchiostoma_floridae	Florida lancelet		Cephalochordata	#BC80BD
 578	Branchiostoma_belcheri	Belcher's lancelet		Cephalochordata	#BC80BD
 579	Asterias_rubens	common starfish	eAstRub	Ambulacraria	#CCEBC5
-580	Balanoglossus_misakiensis		keBalMisa	Ambulacraria	#CCEBC5
+580	Balanoglossus_misakiensis	acorn worm	keBalMisa	Ambulacraria	#CCEBC5

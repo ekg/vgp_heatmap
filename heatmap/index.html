@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VGP Pairwise Weighted Jaccard Heatmap</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f5;
+  overflow: hidden;
+  height: 100vh;
+}
+#header {
+  background: #1a1a2e;
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  z-index: 100;
+}
+#header h1 { font-size: 16px; font-weight: 500; }
+#header .controls { display: flex; gap: 12px; align-items: center; }
+#header button {
+  background: #4361ee;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+#header button:hover { background: #3a56d4; }
+#header button:disabled { background: #666; cursor: not-allowed; }
+#canvas-wrap {
+  width: 100%;
+  height: calc(100vh - 50px);
+  position: relative;
+  overflow: hidden;
+}
+canvas { display: block; cursor: crosshair; }
+#tooltip {
+  display: none;
+  position: fixed;
+  background: rgba(0,0,0,0.9);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 1000;
+  max-width: 450px;
+  line-height: 1.6;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+#tooltip .species-name { color: #7ecfff; font-weight: 600; }
+#tooltip .clade-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  margin-left: 4px;
+}
+#tooltip .val { color: #ffd700; font-weight: 600; }
+#tooltip .label { color: #aaa; }
+#legend {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-size: 11.5px;
+  z-index: 60;
+  max-width: 85%;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.legend-swatch {
+  width: 12px; height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+#colorbar {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+}
+#colorbar canvas { border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.cb-label {
+  font-size: 10px;
+  color: #333;
+  text-align: center;
+  margin-top: 4px;
+}
+.cb-ticks {
+  position: absolute;
+  right: 28px;
+  top: 0;
+  height: 300px;
+  font-size: 10px;
+  color: #555;
+}
+#loading {
+  position: fixed; inset: 0;
+  background: rgba(26,26,46,0.95);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999; color: white; font-size: 18px;
+  flex-direction: column; gap: 16px;
+}
+#loading .spinner {
+  width: 40px; height: 40px;
+  border: 4px solid #333; border-top-color: #4361ee;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+#selection-info {
+  position: absolute; top: 10px; right: 60px;
+  background: rgba(255,255,255,0.95);
+  padding: 8px 14px; border-radius: 6px;
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  display: none; z-index: 60;
+}
+#selection-info button {
+  background: #e74c3c; color: white; border: none;
+  padding: 4px 10px; border-radius: 3px; cursor: pointer;
+  margin-left: 8px; font-size: 12px;
+}
+#help-hint {
+  position: absolute; top: 10px; left: 14px;
+  background: rgba(255,255,255,0.9); padding: 6px 12px;
+  border-radius: 6px; font-size: 11.5px; color: #555;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); z-index: 60;
+}
+#help-hint kbd {
+  background: #eee; border: 1px solid #ccc; border-radius: 3px;
+  padding: 1px 4px; font-size: 11px;
+}
+</style>
+</head>
+<body>
+<div id="loading">
+  <div class="spinner"></div>
+  <div id="load-text">Loading heatmap data...</div>
+</div>
+
+<div id="header">
+  <h1>VGP Pairwise Weighted Jaccard Heatmap (FastGA)</h1>
+  <div class="controls">
+    <span id="zoom-label" style="font-size:12px;color:#aaa">Zoom: 1.0x</span>
+    <button onclick="resetView()">Reset View</button>
+    <button id="download-btn" onclick="downloadReport()" disabled>Download Report</button>
+  </div>
+</div>
+
+<div id="canvas-wrap">
+  <canvas id="main-canvas"></canvas>
+  <div id="help-hint">
+    Scroll to zoom &middot; Drag to pan &middot; <kbd>Shift</kbd>+Drag to select region
+  </div>
+  <div id="selection-info">
+    <span id="sel-text"></span>
+    <button onclick="clearSelection()">Clear</button>
+  </div>
+</div>
+
+<div id="tooltip"></div>
+<div id="legend"></div>
+
+<div id="colorbar">
+  <div class="cb-ticks" id="cb-ticks"></div>
+  <canvas id="cb-canvas" width="24" height="300"></canvas>
+  <div class="cb-label">log₁₀(wJ)</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// Globals
+// ═══════════════════════════════════════════════════════════
+let DATA = null;
+let pairStats = null;
+let pairStatsLoading = false;
+
+// Layout: tree takes TREE_FRAC of total width, heatmap takes the rest
+const TREE_FRAC = 0.10;
+
+// View: offsetX/Y are the pixel position of the top-left of the
+// combined (tree+heatmap) region in canvas coordinates.
+// "unitSize" = pixels per matrix cell at current zoom.
+let unitSize = 1; // base unit (1 cell = unitSize pixels)
+let offsetX = 0, offsetY = 0;
+let zoom = 1;
+const MIN_ZOOM = 0.3, MAX_ZOOM = 50;
+
+// Selection
+let selectedRegion = null;
+
+// Canvas
+let canvas, ctx;
+
+// Pre-rendered overview (1px per cell, for fast zoomed-out display)
+let overviewImage = null;
+
+// ═══════════════════════════════════════════════════════════
+// Colormap
+// ═══════════════════════════════════════════════════════════
+const CMAP_STOPS = [
+  [0.0, [33, 102, 172]],
+  [0.2, [103, 169, 207]],
+  [0.4, [209, 229, 240]],
+  [0.6, [253, 219, 199]],
+  [0.8, [239, 138, 98]],
+  [1.0, [178, 24, 43]],
+];
+
+function colormap(t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let k = 1; k < CMAP_STOPS.length; k++) {
+    if (t <= CMAP_STOPS[k][0]) {
+      const [t0, c0] = CMAP_STOPS[k - 1];
+      const [t1, c1] = CMAP_STOPS[k];
+      const f = (t - t0) / (t1 - t0);
+      return [
+        Math.round(c0[0] + f * (c1[0] - c0[0])),
+        Math.round(c0[1] + f * (c1[1] - c0[1])),
+        Math.round(c0[2] + f * (c1[2] - c0[2])),
+      ];
+    }
+  }
+  return CMAP_STOPS[CMAP_STOPS.length - 1][1];
+}
+
+function valToRgbStr(rawVal) {
+  if (rawVal === null || rawVal === undefined) return 'rgb(230,230,230)';
+  const logVal = Math.log10(rawVal);
+  if (!isFinite(logVal)) return 'rgb(230,230,230)';
+  const t = (logVal - DATA.vmin) / (DATA.vmax - DATA.vmin);
+  const c = colormap(t);
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+function valToRgb(rawVal) {
+  if (rawVal === null || rawVal === undefined) return [230, 230, 230];
+  const logVal = Math.log10(rawVal);
+  if (!isFinite(logVal)) return [230, 230, 230];
+  const t = (logVal - DATA.vmin) / (DATA.vmax - DATA.vmin);
+  return colormap(t);
+}
+
+// ═══════════════════════════════════════════════════════════
+// Coordinate system
+// ═══════════════════════════════════════════════════════════
+// The combined figure is laid out as:
+//   [tree region: width = treeW] [heatmap region: width = n * scale]
+// Vertically both span n * scale pixels.
+// "scale" = unitSize * zoom.
+
+function getScale() { return unitSize * zoom; }
+
+function getTreeWidth() {
+  const n = DATA.n;
+  const scale = getScale();
+  const heatSize = n * scale;
+  // Tree width = TREE_FRAC / (1 - TREE_FRAC) * heatSize
+  return heatSize * TREE_FRAC / (1 - TREE_FRAC);
+}
+
+// Heatmap cell (col j, row i) → canvas pixel
+// In heatmap coords: x = j (column), y goes from top (species 0) to bottom (species n-1)
+// Pixel row for species index i: top of figure = species 0 → row 0 at top.
+// But the original plot has species 0 at top and n-1 at bottom.
+// In the original matplotlib: y0 = n-1-i for matrix row i.
+// Here, pixel row for species i = i * scale (top-down).
+function heatmapToCanvas(col, row) {
+  const scale = getScale();
+  const treeW = getTreeWidth();
+  const cx = offsetX + treeW + col * scale;
+  const cy = offsetY + row * scale;
+  return [cx, cy];
+}
+
+function canvasToHeatmap(cx, cy) {
+  const scale = getScale();
+  const treeW = getTreeWidth();
+  const col = (cx - offsetX - treeW) / scale;
+  const row = (cy - offsetY) / scale;
+  return [col, row];
+}
+
+// Canvas point → matrix cell (row, col)
+// Display row r (top-down) = matrix species index r.
+// But the matrix stores cov_matrix[i,j] = query i vs target j.
+// In the original plot, display row (from top) = species 0 at top.
+// Upper-left triangle of cell (col, row): matrix[col][row] (transposed pair)
+// Lower-right triangle: matrix[row][col]
+function canvasToCell(cx, cy) {
+  const [fcol, frow] = canvasToHeatmap(cx, cy);
+  const col = Math.floor(fcol);
+  const row = Math.floor(frow);
+  if (row < 0 || row >= DATA.n || col < 0 || col >= DATA.n) return null;
+  return { row, col };
+}
+
+// ═══════════════════════════════════════════════════════════
+// Pre-render overview image (1px per cell)
+// ═══════════════════════════════════════════════════════════
+function prerenderOverview() {
+  const n = DATA.n;
+  const off = document.createElement('canvas');
+  off.width = n;
+  off.height = n;
+  const c = off.getContext('2d');
+  const imgData = c.createImageData(n, n);
+  const px = imgData.data;
+  const mat = DATA.matrix;
+
+  for (let dispRow = 0; dispRow < n; dispRow++) {
+    for (let col = 0; col < n; col++) {
+      // dispRow = matrix row index (species at top = index 0)
+      const row = dispRow;
+      let rgb;
+      if (row === col) {
+        rgb = valToRgb(mat[row * n + col]);
+      } else {
+        // Blend upper-left triangle (mat[col][row]) and lower-right (mat[row][col])
+        const cu = valToRgb(mat[col * n + row]);
+        const cl = valToRgb(mat[row * n + col]);
+        rgb = [
+          (cu[0] + cl[0]) >> 1,
+          (cu[1] + cl[1]) >> 1,
+          (cu[2] + cl[2]) >> 1,
+        ];
+      }
+      const idx = (dispRow * n + col) * 4;
+      px[idx] = rgb[0]; px[idx+1] = rgb[1]; px[idx+2] = rgb[2]; px[idx+3] = 255;
+    }
+  }
+  c.putImageData(imgData, 0, 0);
+  overviewImage = off;
+}
+
+// ═══════════════════════════════════════════════════════════
+// Drawing
+// ═══════════════════════════════════════════════════════════
+function draw() {
+  const W = canvas.width;
+  const H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  if (!DATA) return;
+
+  const n = DATA.n;
+  const scale = getScale();
+  const treeW = getTreeWidth();
+
+  // Heatmap origin in canvas coords
+  const hx0 = offsetX + treeW;
+  const hy0 = offsetY;
+  const heatSize = n * scale;
+
+  // ── Determine visible cell range ──
+  const visColStart = Math.max(0, Math.floor((0 - hx0) / scale));
+  const visColEnd = Math.min(n - 1, Math.floor((W - hx0) / scale));
+  const visRowStart = Math.max(0, Math.floor((0 - hy0) / scale));
+  const visRowEnd = Math.min(n - 1, Math.floor((H - hy0) / scale));
+
+  // ── Draw heatmap ──
+  const useVectorCells = scale >= 4; // threshold for vector triangle rendering
+
+  if (!useVectorCells) {
+    // Pixel overview mode
+    if (overviewImage) {
+      ctx.imageSmoothingEnabled = scale < 2;
+      ctx.drawImage(overviewImage, 0, 0, n, n, hx0, hy0, heatSize, heatSize);
+      ctx.imageSmoothingEnabled = true;
+    }
+  } else {
+    // Vector triangle rendering for visible cells
+    const mat = DATA.matrix;
+    for (let row = visRowStart; row <= visRowEnd; row++) {
+      for (let col = visColStart; col <= visColEnd; col++) {
+        const x0 = hx0 + col * scale;
+        const y0 = hy0 + row * scale;
+
+        if (row === col) {
+          ctx.fillStyle = valToRgbStr(mat[row * n + col]);
+          ctx.fillRect(x0, y0, scale, scale);
+        } else {
+          // Upper-left triangle: mat[col][row]
+          const upperVal = mat[col * n + row];
+          ctx.fillStyle = valToRgbStr(upperVal);
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x0 + scale, y0);
+          ctx.lineTo(x0, y0 + scale);
+          ctx.closePath();
+          ctx.fill();
+
+          // Lower-right triangle: mat[row][col]
+          const lowerVal = mat[row * n + col];
+          ctx.fillStyle = valToRgbStr(lowerVal);
+          ctx.beginPath();
+          ctx.moveTo(x0 + scale, y0);
+          ctx.lineTo(x0 + scale, y0 + scale);
+          ctx.lineTo(x0, y0 + scale);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+    }
+  }
+
+  // ── Clade boundary lines ──
+  if (scale > 1.5) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = Math.min(1, scale * 0.1);
+    for (const [clade, [s, e]] of Object.entries(DATA.cladeRanges)) {
+      if (e - s < 2) continue;
+      // Horizontal line at bottom of clade block (row = e, line at y = (e+1)*scale)
+      const yLine = hy0 + (e + 1) * scale;
+      ctx.beginPath(); ctx.moveTo(hx0, yLine); ctx.lineTo(hx0 + heatSize, yLine); ctx.stroke();
+      // Vertical line at left of clade block
+      const xLine = hx0 + s * scale;
+      ctx.beginPath(); ctx.moveTo(xLine, hy0); ctx.lineTo(xLine, hy0 + heatSize); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ── Draw tree (cladogram) ──
+  drawTreeOnCanvas(treeW, scale, n);
+
+  // ── Species labels when zoomed in ──
+  if (scale >= 10) {
+    const fontSize = Math.min(scale * 0.65, 14);
+    ctx.font = `${fontSize}px sans-serif`;
+    ctx.fillStyle = '#333';
+
+    // X-axis labels (bottom, rotated)
+    ctx.save();
+    for (let col = visColStart; col <= visColEnd; col++) {
+      const x = hx0 + (col + 0.5) * scale;
+      const y = hy0 + heatSize + 4;
+      if (y < 0) continue;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(DATA.leafOrder[col].replace(/_/g, ' '), 0, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // Y-axis labels (left of heatmap, after tree)
+    ctx.save();
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let row = visRowStart; row <= visRowEnd; row++) {
+      const x = hx0 - 4;
+      const y = hy0 + (row + 0.5) * scale;
+      if (x < 0) continue;
+      ctx.fillText(DATA.leafOrder[row].replace(/_/g, ' '), x, y);
+    }
+    ctx.restore();
+  }
+
+  // ── Selection rectangle ──
+  if (selectedRegion) {
+    const { r1, r2, c1, c2 } = selectedRegion;
+    const sx = hx0 + c1 * scale;
+    const sy = hy0 + r1 * scale;
+    const sw = (c2 - c1 + 1) * scale;
+    const sh = (r2 - r1 + 1) * scale;
+    ctx.save();
+    ctx.strokeStyle = '#ff4444';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 3]);
+    ctx.strokeRect(sx, sy, sw, sh);
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255, 68, 68, 0.08)';
+    ctx.fillRect(sx, sy, sw, sh);
+    ctx.restore();
+  }
+}
+
+function drawTreeOnCanvas(treeW, scale, n) {
+  const tx0 = offsetX; // tree left edge
+  const ty0 = offsetY; // tree top = heatmap top
+  const H = canvas.height;
+
+  // Clade background blocks
+  for (const [clade, [s, e]] of Object.entries(DATA.cladeRanges)) {
+    const cladeIdx = DATA.cladeNames.indexOf(clade);
+    const color = DATA.cladeColors[cladeIdx] || '#CCCCCC';
+    const yTop = ty0 + s * scale;
+    const height = (e - s + 1) * scale;
+    ctx.fillStyle = color + '26';
+    ctx.fillRect(tx0, yTop, treeW, height);
+  }
+
+  // Tree lines
+  // treeLines: [x1_frac, leaf_y, x2_frac, leaf_y2, color]
+  // leaf_y was computed as n - 0.5 - i, where i is the species index.
+  // So species index i → leaf_y = n - 0.5 - i
+  // In our display, species i is at pixel y = ty0 + (i + 0.5) * scale.
+  // From leaf_y: i = n - 0.5 - leaf_y, so pixel y = ty0 + (n - leaf_y) * scale.
+  ctx.lineWidth = Math.max(0.3, Math.min(1, scale * 0.08));
+
+  for (const line of DATA.treeLines) {
+    const [x1f, ly1, x2f, ly2, color] = line;
+    const px1 = tx0 + x1f * treeW;
+    const py1 = ty0 + (n - ly1) * scale;
+    const px2 = tx0 + x2f * treeW;
+    const py2 = ty0 + (n - ly2) * scale;
+
+    // Clip check
+    const minY = Math.min(py1, py2);
+    const maxY = Math.max(py1, py2);
+    if (maxY < -5 || minY > H + 5) continue;
+
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(px1, py1);
+    ctx.lineTo(px2, py2);
+    ctx.stroke();
+  }
+
+  // Clade labels when zoomed enough
+  if (scale >= 3) {
+    ctx.save();
+    const cladeOrder = [
+      "Mammalia", "Aves", "Crocodilia", "Testudines", "Lepidosauria",
+      "Amphibia", "Sarcopterygii", "Actinopterygii", "Chondrichthyes",
+      "Cyclostomata", "Tunicata", "Cephalochordata", "Ambulacraria"
+    ];
+    const fontSize = Math.min(12, Math.max(7, scale * 0.5));
+    ctx.font = `bold ${fontSize}px sans-serif`;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+
+    for (const clade of cladeOrder) {
+      const range = DATA.cladeRanges[clade];
+      if (!range) continue;
+      const [s, e] = range;
+      if (e - s < 3) continue;
+      const midY = ty0 + ((s + e) / 2 + 0.5) * scale;
+      if (midY < 0 || midY > H) continue;
+
+      const cladeIdx = DATA.cladeNames.indexOf(clade);
+      ctx.fillStyle = DATA.cladeColors[cladeIdx] || '#888';
+
+      ctx.save();
+      ctx.translate(tx0 + treeW * 0.12, midY);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(clade, 0, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// Tooltip
+// ═══════════════════════════════════════════════════════════
+function showTooltip(e, row, col) {
+  const tooltip = document.getElementById('tooltip');
+  const n = DATA.n;
+
+  const rowSpecies = DATA.leafOrder[row].replace(/_/g, ' ');
+  const colSpecies = DATA.leafOrder[col].replace(/_/g, ' ');
+  const rowCIdx = DATA.speciesCladeIdx[row];
+  const colCIdx = DATA.speciesCladeIdx[col];
+  const rowClade = DATA.cladeNames[rowCIdx];
+  const colClade = DATA.cladeNames[colCIdx];
+  const rowCC = DATA.cladeColors[rowCIdx];
+  const colCC = DATA.cladeColors[colCIdx];
+
+  const val_rc = DATA.matrix[row * n + col];
+  const val_cr = DATA.matrix[col * n + row];
+
+  const fmtVal = (v) => {
+    if (v === null || v === undefined) return '<span style="color:#888">N/A</span>';
+    const log = Math.log10(v);
+    return `<span class="val">${v.toExponential(3)}</span> <span class="label">(log\u2081\u2080: ${log.toFixed(3)})</span>`;
+  };
+
+  let html;
+  if (row === col) {
+    html = `<div><span class="species-name">${rowSpecies}</span>
+            <span class="clade-tag" style="background:${rowCC}40;color:${rowCC}">${rowClade}</span></div>
+            <div style="margin-top:4px"><span class="label">Diagonal (self)</span></div>`;
+  } else {
+    html = `<div><b>Row:</b> <span class="species-name">${rowSpecies}</span>
+            <span class="clade-tag" style="background:${rowCC}40;color:${rowCC}">${rowClade}</span></div>
+            <div><b>Col:</b> <span class="species-name">${colSpecies}</span>
+            <span class="clade-tag" style="background:${colCC}40;color:${colCC}">${colClade}</span></div>
+            <div style="margin-top:6px;border-top:1px solid #444;padding-top:6px">
+              <div><span class="label">${rowSpecies} \u2192 ${colSpecies}:</span> ${fmtVal(val_rc)}</div>
+              <div><span class="label">${colSpecies} \u2192 ${rowSpecies}:</span> ${fmtVal(val_cr)}</div>
+            </div>`;
+  }
+
+  tooltip.innerHTML = html;
+  tooltip.style.display = 'block';
+
+  const tx = e.clientX + 16;
+  const ty = e.clientY + 16;
+  const rect = tooltip.getBoundingClientRect();
+  tooltip.style.left = (tx + rect.width > window.innerWidth ? e.clientX - rect.width - 8 : tx) + 'px';
+  tooltip.style.top = (ty + rect.height > window.innerHeight ? e.clientY - rect.height - 8 : ty) + 'px';
+}
+
+function hideTooltip() {
+  document.getElementById('tooltip').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════════════════
+// Events
+// ═══════════════════════════════════════════════════════════
+let isPanning = false, panStart = null;
+let isSelecting = false, selCanvasStart = null;
+
+function setupEvents() {
+  canvas.addEventListener('mousemove', (e) => {
+    if (isPanning || isSelecting) { hideTooltip(); return; }
+    const rect = canvas.getBoundingClientRect();
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
+    const cell = canvasToCell(cx, cy);
+    if (cell) {
+      showTooltip(e, cell.row, cell.col);
+    } else {
+      hideTooltip();
+    }
+  });
+
+  canvas.addEventListener('mouseleave', hideTooltip);
+
+  canvas.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    const rect = canvas.getBoundingClientRect();
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
+    if (e.shiftKey) {
+      isSelecting = true;
+      selCanvasStart = { x: cx, y: cy };
+      e.preventDefault();
+    } else {
+      isPanning = true;
+      panStart = { x: e.clientX, y: e.clientY, ox: offsetX, oy: offsetY };
+      canvas.style.cursor = 'grabbing';
+    }
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (isPanning) {
+      offsetX = panStart.ox + (e.clientX - panStart.x);
+      offsetY = panStart.oy + (e.clientY - panStart.y);
+      requestDraw();
+    }
+    if (isSelecting) {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      const c1 = canvasToCell(selCanvasStart.x, selCanvasStart.y);
+      const c2 = canvasToCell(cx, cy);
+      if (c1 && c2) {
+        selectedRegion = {
+          r1: Math.min(c1.row, c2.row),
+          r2: Math.max(c1.row, c2.row),
+          c1: Math.min(c1.col, c2.col),
+          c2: Math.max(c1.col, c2.col),
+        };
+        updateSelectionInfo();
+        requestDraw();
+      }
+    }
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (isPanning) { isPanning = false; canvas.style.cursor = 'crosshair'; }
+    if (isSelecting) { isSelecting = false; }
+  });
+
+  // Zoom toward cursor
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+
+    const oldZoom = zoom;
+    const factor = e.deltaY > 0 ? 0.85 : 1.18;
+    zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom * factor));
+
+    const s = zoom / oldZoom;
+    offsetX = mx - s * (mx - offsetX);
+    offsetY = my - s * (my - offsetY);
+
+    document.getElementById('zoom-label').textContent = `Zoom: ${zoom.toFixed(1)}x`;
+    requestDraw();
+  }, { passive: false });
+}
+
+// ═══════════════════════════════════════════════════════════
+// Selection & Report
+// ═══════════════════════════════════════════════════════════
+function updateSelectionInfo() {
+  const info = document.getElementById('selection-info');
+  const btn = document.getElementById('download-btn');
+  if (selectedRegion) {
+    const { r1, r2, c1, c2 } = selectedRegion;
+    document.getElementById('sel-text').textContent =
+      `Selected: ${r2-r1+1} rows \u00d7 ${c2-c1+1} cols`;
+    info.style.display = 'block';
+    btn.disabled = false;
+  } else {
+    info.style.display = 'none';
+    btn.disabled = true;
+  }
+}
+
+function clearSelection() {
+  selectedRegion = null;
+  updateSelectionInfo();
+  requestDraw();
+}
+
+function resetView() {
+  zoom = 1;
+  fitView();
+  document.getElementById('zoom-label').textContent = 'Zoom: 1.0x';
+  requestDraw();
+}
+
+function fitView() {
+  if (!DATA) return;
+  const W = canvas.width;
+  const H = canvas.height;
+  const n = DATA.n;
+  // Total width = treeW + n*scale, total height = n*scale
+  // treeW = n*scale * TREE_FRAC / (1-TREE_FRAC)
+  // totalW = n*scale * (1 + TREE_FRAC/(1-TREE_FRAC)) = n*scale / (1-TREE_FRAC)
+  // Fit: totalW <= W → scale <= W * (1-TREE_FRAC) / n
+  //       n*scale <= H → scale <= H / n
+  const maxScale = Math.min(W * (1 - TREE_FRAC) / n, H / n);
+  unitSize = maxScale; // zoom=1 at this base
+  zoom = 1;
+  const scale = getScale();
+  const treeW = getTreeWidth();
+  const totalW = treeW + n * scale;
+  const totalH = n * scale;
+  offsetX = (W - totalW) / 2;
+  offsetY = (H - totalH) / 2;
+}
+
+async function loadPairStats() {
+  if (pairStats) return pairStats;
+  if (pairStatsLoading) {
+    return new Promise((resolve) => {
+      const iv = setInterval(() => { if (pairStats) { clearInterval(iv); resolve(pairStats); } }, 100);
+    });
+  }
+  pairStatsLoading = true;
+  document.getElementById('load-text').textContent = 'Loading detailed statistics...';
+  document.getElementById('loading').style.display = 'flex';
+  try {
+    const resp = await fetch('pair_stats.json');
+    pairStats = await resp.json();
+  } catch (e) {
+    alert('Failed to load pair_stats.json');
+    pairStats = {};
+  }
+  document.getElementById('loading').style.display = 'none';
+  pairStatsLoading = false;
+  return pairStats;
+}
+
+async function downloadReport() {
+  if (!selectedRegion) return;
+  const stats = await loadPairStats();
+  const { r1, r2, c1, c2 } = selectedRegion;
+  const n = DATA.n;
+
+  const lines = [];
+  lines.push([
+    'Query Species', 'Query Clade', 'Target Species', 'Target Clade',
+    'Weighted Jaccard', 'log10(wJ)',
+    'Target Length', 'Target Covered', 'Target Coverage',
+    'Query Length', 'Query Covered', 'Query Coverage'
+  ].join('\t'));
+
+  for (let i = r1; i <= r2; i++) {
+    for (let j = c1; j <= c2; j++) {
+      if (i === j) continue;
+      const qSp = DATA.leafOrder[i].replace(/_/g, ' ');
+      const tSp = DATA.leafOrder[j].replace(/_/g, ' ');
+      const qClade = DATA.cladeNames[DATA.speciesCladeIdx[i]];
+      const tClade = DATA.cladeNames[DATA.speciesCladeIdx[j]];
+      const val = DATA.matrix[i * n + j];
+      const logVal = val !== null ? Math.log10(val).toFixed(4) : 'NA';
+      const wj = val !== null ? val.toExponential(6) : 'NA';
+      const s = stats[`${i},${j}`];
+      if (s) {
+        lines.push([qSp, qClade, tSp, tClade, wj, logVal,
+          s[0], s[1], s[2].toExponential(4), s[3], s[4], s[5].toExponential(4)
+        ].join('\t'));
+      } else {
+        lines.push([qSp, qClade, tSp, tClade, wj, logVal,
+          'NA','NA','NA','NA','NA','NA'].join('\t'));
+      }
+    }
+  }
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/tab-separated-values' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `vgp_report_r${r1}-${r2}_c${c1}-${c2}.tsv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ═══════════════════════════════════════════════════════════
+// Draw scheduler
+// ═══════════════════════════════════════════════════════════
+let drawScheduled = false;
+function requestDraw() {
+  if (drawScheduled) return;
+  drawScheduled = true;
+  requestAnimationFrame(() => { draw(); drawScheduled = false; });
+}
+
+// ═══════════════════════════════════════════════════════════
+// Colorbar & Legend
+// ═══════════════════════════════════════════════════════════
+function drawColorbar() {
+  const cvs = document.getElementById('cb-canvas');
+  const c = cvs.getContext('2d');
+  for (let y = 0; y < 300; y++) {
+    const t = 1 - y / 300;
+    const rgb = colormap(t);
+    c.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+    c.fillRect(0, y, 24, 1);
+  }
+  const ticksDiv = document.getElementById('cb-ticks');
+  const range = DATA.vmax - DATA.vmin;
+  let html = '';
+  for (let v = Math.ceil(DATA.vmin / 0.5) * 0.5; v <= DATA.vmax; v += 0.5) {
+    const top = (1 - (v - DATA.vmin) / range) * 300;
+    html += `<span style="position:absolute;top:${top}px;right:0;transform:translateY(-50%)">${v.toFixed(1)}</span>`;
+  }
+  ticksDiv.innerHTML = html;
+}
+
+function drawLegend() {
+  const div = document.getElementById('legend');
+  const order = [
+    "Aves","Crocodilia","Testudines","Lepidosauria","Mammalia","Amphibia",
+    "Sarcopterygii","Actinopterygii","Chondrichthyes","Cyclostomata",
+    "Tunicata","Cephalochordata","Ambulacraria"
+  ];
+  let html = '';
+  for (const cl of order) {
+    const r = DATA.cladeRanges[cl];
+    if (!r) continue;
+    const idx = DATA.cladeNames.indexOf(cl);
+    html += `<div class="legend-item"><div class="legend-swatch" style="background:${DATA.cladeColors[idx]}"></div>${cl} (${r[1]-r[0]+1})</div>`;
+  }
+  div.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// Resize & Init
+// ═══════════════════════════════════════════════════════════
+function resize() {
+  const wrap = document.getElementById('canvas-wrap');
+  canvas.width = wrap.clientWidth;
+  canvas.height = wrap.clientHeight;
+  if (DATA) {
+    fitView();
+    requestDraw();
+  }
+}
+
+async function init() {
+  canvas = document.getElementById('main-canvas');
+  ctx = canvas.getContext('2d');
+  resize();
+
+  const resp = await fetch('heatmap_data.json');
+  DATA = await resp.json();
+  document.getElementById('load-text').textContent = 'Rendering heatmap...';
+  await new Promise(r => setTimeout(r, 30));
+
+  prerenderOverview();
+  fitView();
+  drawColorbar();
+  drawLegend();
+  setupEvents();
+  requestDraw();
+
+  document.getElementById('loading').style.display = 'none';
+  window.addEventListener('resize', resize);
+}
+
+init();
+</script>
+</body>
+</html>

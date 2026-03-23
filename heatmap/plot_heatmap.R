@@ -46,9 +46,10 @@ label_format <- "{common}  |  {species}  [{vgp}]"
 # Subset: set to NULL for all species, or a numeric range like c(1, 100)
 species_range <- NULL
 
-# PDF dimensions — auto-calculated if NULL
-pdf_width  <- NULL
-pdf_height <- NULL
+# PDF dimensions — set to NULL for auto, or explicit inches
+# Keep the ~1.17:1 aspect ratio; A4-ish scale for usable zoom in viewers
+pdf_width  <- 14
+pdf_height <- 12
 
 # Font size for diagonal labels (in mm, ggplot2 convention for geom_text)
 label_size_mm <- 2.0

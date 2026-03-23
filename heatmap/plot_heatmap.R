@@ -27,7 +27,7 @@ data_dir <- tryCatch(
 if (is.na(data_dir) || data_dir == "") data_dir <- "."
 
 # Layout: FALSE = standard lower triangle, TRUE = rotated diamond
-rotate_45 <- FALSE
+rotate_45 <- TRUE
 
 # Color scale transform: "log10", "sqrt", "identity", "log2"
 color_transform <- "log10"
@@ -161,6 +161,36 @@ diag_df <- data.frame(
   stringsAsFactors = FALSE
 )
 
+# ── CLADE LABELS ──────────────────────────────────────────────────────────────
+
+# Common names for major clades
+clade_common <- c(
+  "Mammalia"       = "Mammals",
+  "Aves"           = "Birds",
+  "Crocodilia"     = "Crocodilians",
+  "Testudines"     = "Turtles",
+  "Lepidosauria"   = "Lizards & Snakes",
+  "Amphibia"       = "Amphibians",
+  "Sarcopterygii"  = "Lobe-finned Fish",
+  "Actinopterygii" = "Ray-finned Fish",
+  "Chondrichthyes" = "Sharks & Rays",
+  "Cyclostomata"   = "Lampreys & Hagfish",
+  "Tunicata"       = "Tunicates",
+  "Cephalochordata"= "Lancelets",
+  "Ambulacraria"   = "Echinoderms"
+)
+
+# Compute clade ranges and center positions (in species index space)
+clade_df <- meta %>%
+  group_by(clade, clade_color) %>%
+  summarise(idx_min = min(idx), idx_max = max(idx), .groups = "drop") %>%
+  mutate(
+    idx_mid = (idx_min + idx_max) / 2,
+    common = clade_common[clade],
+    display = paste0(common, "\n", clade),
+    label_color = sapply(clade_color, darken_color, factor = 0.2)
+  )
+
 # ── TREE SETUP ────────────────────────────────────────────────────────────────
 
 tree_width_units <- n * 0.15
@@ -219,7 +249,7 @@ if (!rotate_45) {
 
   label_overhang <- 80
   x_lo <- if (!is.null(tree_df) && nrow(tree_df) > 0) -1 - tree_width_units - 1 else -1
-  x_hi <- n + label_overhang
+  x_hi <- n + label_overhang + 40  # extra room for clade labels
   y_lo <- -1
   y_hi <- n + label_overhang * 0.7
 
@@ -258,6 +288,18 @@ if (!rotate_45) {
                           color = tree_df$color, linewidth = tree_linewidth,
                           lineend = "round")
   }
+
+  # Clade labels: placed further right of species labels, at 45 degrees
+  clade_label_x <- n + label_overhang + 10
+  p <- p +
+    geom_text(data = clade_df,
+              aes(x = clade_label_x,
+                  y = n - 1 - idx_mid,
+                  label = display),
+              hjust = 0.5, vjust = 0.5, size = label_size_mm * 3,
+              angle = 0,
+              color = clade_df$label_color, family = "sans", fontface = "bold",
+              lineheight = 0.8)
 
 # ══════════════════════════════════════════════════════════════════════════════
 # DIAMOND LAYOUT (rotated 45 CW, hypotenuse vertical, labels horizontal)
@@ -324,7 +366,7 @@ if (!rotate_45) {
   # Triangle after rotation: left vertex at origin, hypotenuse vertical on right
   diag_x <- (n - 1) * s2  # x-position of the vertical hypotenuse
   x_lo_r <- if (!is.null(tree_rot)) min(tree_rot$rpx1, tree_rot$rpx2) - 1 else -1
-  x_hi_r <- diag_x + 120  # room for horizontal labels
+  x_hi_r <- diag_x + 170  # room for horizontal labels + clade labels
   y_lo_r <- -(n - 1) * s2 - 2
   y_hi_r <-  (n - 1) * s2 + 15  # extra padding at top to avoid clipping tree/tiles
 
@@ -374,6 +416,25 @@ if (!rotate_45) {
                           color = tree_rot$color, linewidth = tree_linewidth,
                           lineend = "round")
   }
+
+  # Clade labels: horizontal, placed to the right of species labels
+  # In diamond coords, diagonal is at x = diag_x. Labels start at diag_x + offset.
+  # Clade labels go further right.
+  clade_label_x_r <- diag_x + 130
+  clade_rot_df <- clade_df %>%
+    mutate(
+      # y position: center of clade in rotated coords
+      # diagonal y = (n-1-2*idx_mid)/sqrt(2)
+      cy = (n - 1 - 2 * idx_mid) * s2
+    )
+
+  p <- p +
+    geom_text(data = clade_rot_df,
+              aes(x = clade_label_x_r, y = cy, label = display),
+              hjust = 0.5, vjust = 0.5, size = label_size_mm * 3,
+              angle = 0,
+              color = clade_rot_df$label_color, family = "sans", fontface = "bold",
+              lineheight = 0.8)
 }
 
 # ── SAVE ──────────────────────────────────────────────────────────────────────

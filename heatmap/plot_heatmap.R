@@ -187,7 +187,7 @@ clade_df <- meta %>%
   mutate(
     idx_mid = (idx_min + idx_max) / 2,
     common = clade_common[clade],
-    display = paste0(common, "\n", clade),
+    display = paste0(clade, " / ", common),
     label_color = sapply(clade_color, darken_color, factor = 0.2)
   )
 
@@ -296,10 +296,10 @@ if (!rotate_45) {
               aes(x = clade_label_x,
                   y = n - 1 - idx_mid,
                   label = display),
-              hjust = 0.5, vjust = 0.5, size = label_size_mm * 3,
+              hjust = 0.5, vjust = 0.5, size = label_size_mm * 2,
               angle = 0,
               color = clade_df$label_color, family = "sans", fontface = "bold",
-              lineheight = 0.8)
+              )
 
 # ══════════════════════════════════════════════════════════════════════════════
 # DIAMOND LAYOUT (rotated 45 CW, hypotenuse vertical, labels horizontal)
@@ -431,10 +431,10 @@ if (!rotate_45) {
   p <- p +
     geom_text(data = clade_rot_df,
               aes(x = clade_label_x_r, y = cy, label = display),
-              hjust = 0.5, vjust = 0.5, size = label_size_mm * 3,
+              hjust = 0.5, vjust = 0.5, size = label_size_mm * 2,
               angle = 0,
               color = clade_rot_df$label_color, family = "sans", fontface = "bold",
-              lineheight = 0.8)
+              )
 }
 
 # ── SAVE ──────────────────────────────────────────────────────────────────────

@@ -54,7 +54,7 @@ pdf_width  <- 20
 pdf_height <- 17
 
 # Font size for diagonal labels (mm)
-label_size_mm <- 1.0
+label_size_mm <- 0.8
 
 # Tree line thickness
 tree_linewidth <- 0.3
@@ -290,13 +290,13 @@ if (!rotate_45) {
   }
 
   # Clade labels: placed further right of species labels, at 45 degrees
-  clade_label_x <- n + label_overhang + 10
+  clade_label_x <- n + label_overhang - 10
   p <- p +
     geom_text(data = clade_df,
               aes(x = clade_label_x,
                   y = n - 1 - idx_mid,
                   label = display),
-              hjust = 0.5, vjust = 0.5, size = label_size_mm * 2,
+              hjust = 0.5, vjust = 0.5, size = label_size_mm * 2.2,
               angle = 0,
               color = clade_df$label_color, family = "sans", fontface = "bold",
               )
@@ -420,7 +420,7 @@ if (!rotate_45) {
   # Clade labels: horizontal, placed to the right of species labels
   # In diamond coords, diagonal is at x = diag_x. Labels start at diag_x + offset.
   # Clade labels go further right.
-  clade_label_x_r <- diag_x + 130
+  clade_label_x_r <- diag_x + 110
   clade_rot_df <- clade_df %>%
     mutate(
       # y position: center of clade in rotated coords
@@ -431,7 +431,7 @@ if (!rotate_45) {
   p <- p +
     geom_text(data = clade_rot_df,
               aes(x = clade_label_x_r, y = cy, label = display),
-              hjust = 0.5, vjust = 0.5, size = label_size_mm * 2,
+              hjust = 0.5, vjust = 0.5, size = label_size_mm * 2.2,
               angle = 0,
               color = clade_rot_df$label_color, family = "sans", fontface = "bold",
               )
